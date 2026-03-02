@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Персональная анкета</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #ff4e50, #f9d423);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+    .card {
+        background: #ffffff;
+        width: 100%;
+        max-width: 480px;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        animation: fadeIn 0.6s ease-in-out;
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #333;
+    }
+
+    .field {
+        margin-bottom: 18px;
+    }
+
+    .field label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 6px;
+        font-size: 14px;
+        color: #444;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        transition: 0.3s;
+        font-size: 14px;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+        border-color: #ff4e50;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(255,78,80,0.15);
+    }
+
+    /* Убираем стрелки у number */
+    input[type=number]::-webkit-outer-spin-button,
+    input[type=number]::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    input[type=number] {
+        -moz-appearance: textfield;
+    }
+
+    .options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .options label {
+        font-weight: normal;
+        background: #f2f2f2;
+        padding: 6px 10px;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .options input {
+        margin-right: 5px;
+    }
+
+    .options label:hover {
+        background: #ffe1e2;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 10px;
+        background: #ff4e50;
+        color: white;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #e63b3d;
+        transform: translateY(-2px);
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(15px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Анкета участника</h1>
+
+    <form>
+
+        <div class="field">
+            <label>ФИО</label>
+            <input type="text" name="name" placeholder="Введите полное имя" required>
+        </div>
+
+        <div class="field">
+            <label>Email</label>
+            <input type="email" name="email" placeholder="example@mail.com" required>
+        </div>
+
+        <div class="field">
+            <label>Возраст</label>
+            <input type="number" name="age" min="1" max="120" placeholder="Сколько вам лет?" required>
+        </div>
+
+        <div class="field">
+            <label>Пол</label>
+            <div class="options">
+                <label><input type="radio" name="gender" value="male" required> Мужской</label>
+                <label><input type="radio" name="gender" value="female"> Женский</label>
+            </div>
+        </div>
+
+        <div class="field">
+            <label>Город проживания</label>
+            <select name="city" required>
+                <option value="">Выберите город</option>
+                <option>Бишкек</option>
+                <option>Ош</option>
+                <option>Нарын</option>
+                <option>Баткен</option>
+                <option>Балыкчы</option>
+                <option>Другой</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Ваши интересы</label>
+            <div class="options">
+                <label><input type="checkbox" name="interests" value="sport"> Спорт</label>
+                <label><input type="checkbox" name="interests" value="music"> Музыка</label>
+                <label><input type="checkbox" name="interests" value="travel"> Путешествия</label>
+                <label><input type="checkbox" name="interests" value="football"> Футбол</label>
+            </div>
+        </div>
+
+        <div class="field">
+            <label>О себе</label>
+            <textarea name="about" rows="3" placeholder="Расскажите немного о себе..."></textarea>
+        </div>
+
+        <button type="submit">Отправить анкету</button>
+
+    </form>
+</div>
+
+</body>
+</html>
